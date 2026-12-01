@@ -1,24 +1,43 @@
 {
   "expo": {
-    "name": "RACEOS",
-    "slug": "raceos-mobile",
+    "name": "HorseRacing",
+    "slug": "horseracing-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
-    "scheme": "raceos",
-    "userInterfaceStyle": "light",
-    "newArchEnabled": true,
+    "scheme": "horseracing",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.raceos.mobile"
+      "bundleIdentifier": "com.horseracing.mobile"
     },
     "android": {
-      "package": "com.raceos.mobile",
+      "package": "com.horseracing.mobile",
       "predictiveBackGestureEnabled": false
     },
     "web": {
       "output": "static"
     },
-    "plugins": ["expo-router"],
+    "plugins": [
+      "expo-router",
+      "expo-video",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Allow HorseRacing to take checklist evidence photos.",
+          "photosPermission": "Allow HorseRacing to access photos for checklist evidence."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "default"
+        }
+      ],
+      "expo-asset",
+      "expo-status-bar",
+      "expo-font",
+      "expo-web-browser"
+    ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true

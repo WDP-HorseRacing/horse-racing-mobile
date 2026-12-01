@@ -1,11 +1,14 @@
 import { router } from "expo-router";
 import { StyleSheet, View } from "react-native";
-import { Text } from "@/native/LocalizedText";
+import { Text } from "@/components/common/LocalizedText";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { PrimaryButton } from "@/native/ui";
-import { colors, space } from "@/native/theme";
+import { PrimaryButton } from "@/components/ui";
+import { space } from "@/config/theme";
+import { useTheme } from "@/hooks/useTheme";
 
 export default function NotFound() {
+  const { colors } = useTheme();
+  const styles = getStyles(colors);
   return (
     <SafeAreaView style={styles.safe}>
       <View style={styles.content}>
@@ -18,10 +21,11 @@ export default function NotFound() {
   );
 }
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.background },
-  content: { flex: 1, justifyContent: "center", padding: space.xl, gap: space.lg },
-  code: { color: colors.primary, fontSize: 64, fontWeight: "800" },
-  title: { color: colors.text, fontSize: 28, fontWeight: "800" },
-  copy: { color: colors.muted, fontSize: 15, lineHeight: 22, marginBottom: space.md },
-});
+const getStyles = (colors: any) =>
+  StyleSheet.create({
+    safe: { flex: 1, backgroundColor: colors.background },
+    content: { flex: 1, justifyContent: "center", padding: space.xl, gap: space.lg },
+    code: { color: colors.primary, fontSize: 64, fontWeight: "800" },
+    title: { color: colors.foreground, fontSize: 28, fontWeight: "800" },
+    copy: { color: colors.mutedForeground, fontSize: 15, lineHeight: 22, marginBottom: space.md },
+  });
